@@ -7,6 +7,7 @@ import os
 import joblib
 import numpy as np
 import pandas as pd
+from datetime import datetime
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model.pkl")
 _bundle = None
@@ -23,7 +24,7 @@ def _load():
 
 def _features_from_case(case):
     bundle = _load()
-    filing_gap_days = 0  # for a freshly filed case, gap defaults to 0
+    filing_gap_days = (datetime.utcnow() - case.filing_dt).days if case.filing_dt else 0
     case_type = case.case_type if case.case_type in bundle["le_type"].classes_ else bundle["le_type"].classes_[0]
     urgency = case.urgency if case.urgency in bundle["le_urg"].classes_ else "NORMAL"
 

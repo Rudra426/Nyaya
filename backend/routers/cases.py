@@ -25,6 +25,7 @@ def create_case(case: schemas.CaseCreate, db: Session = Depends(get_db)):
         urgency=case.urgency,
         parties_count=case.parties_count,
         filing_dt=datetime.utcnow(),
+        track_code="REGULAR",
     )
     db.add(db_case)
     db.add(models.CaseEvent(case_id=case.cnr, type="FILED", date=datetime.utcnow()))

@@ -33,6 +33,8 @@ export const ScheduleAPI = {
   run: () => api.post('/schedule/run'),
   hearings: () => api.get('/schedule/hearings'),
   conflicts: () => api.get('/schedule/conflicts'),
+  rescheduleHearing: (hearingId, newDate) => 
+    api.put(`/schedule/hearings/${hearingId}`, { new_date: newDate }),
 }
 
 export const AnalyticsAPI = {

@@ -25,7 +25,7 @@ case_types = ["CIVIL", "CRIMINAL", "FAMILY", "COMMERCIAL"]
 urgencies = ["LOW", "NORMAL", "HIGH"]
 track_codes = ["FAST", "REGULAR", "COMPLEX", None]
 
-for i in range(150):
+for i in range(30):
     cnr = f"DCM/2026/{1000 + i}"
     if db.query(models.Case).filter(models.Case.cnr == cnr).first():
         continue
@@ -45,4 +45,4 @@ for i in range(150):
 
 db.commit()
 db.close()
-print("Seeded tracks and 150 mock cases into dcm.db")
+print("Seeded tracks and 30 mock cases into dcm.db")
