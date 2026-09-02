@@ -53,3 +53,4 @@ npm run dev
 The frontend UI will run at `http://localhost:5173`. 
 
 > **Demo Tip**: Use the **"Simulate Role"** dropdown located in the top navigation bar to seamlessly switch between the Judge, Clerk, and Admin views during your live pitch!
+// test edit
